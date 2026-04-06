@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Repaso</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Navbar Estilo Moderno */
+        .navbar {
+            background: var(--primary-gradient) !important;
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Nav Pills (Pestañas) */
+        .nav-pills .nav-link {
+            border-radius: 12px;
+            margin: 0 4px;
+            padding: 10px 20px;
+            color: rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Cards y Contenedores */
+        .card {
+            border: none;
+            border-radius: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03) !important;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+        }
+
+        .tab-pane {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inputs y Botones */
+        .form-control {
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            border-color: #6366f1;
+        }
+
+        .btn {
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+        }
+
+        /* Tabla Estilizada */
+        .table-responsive {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .table thead {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Consola de código */
+        #codeObj {
+            display: block;
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .res-display {
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 1rem;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="bi bi-code-square me-2"></i>JS DASHBOARD</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="nav nav-pills ms-auto" id="pills-tab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="pills-crud-tab" data-bs-toggle="pill" data-bs-target="#pills-crud" type="button">CRUD</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-callbacks-tab" data-bs-toggle="pill" data-bs-target="#pills-callbacks" type="button">Callbacks</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-promises-tab" data-bs-toggle="pill" data-bs-target="#pills-promises" type="button">Promises</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-async-tab" data-bs-toggle="pill" data-bs-target="#pills-async" type="button">Async</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-destruct-tab" data-bs-toggle="pill" data-bs-target="#pills-destruct" type="button">Destructuring</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="tab-content" id="pills-tabContent">
+        
+        <div class="tab-pane fade show active" id="pills-crud" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 h-100">
+                        <h5 class="mb-4 text-primary"><i class="bi bi-person-plus-fill me-2"></i>Nuevo Registro</h5>
+                        <form id="formRegistro">
+                            <input type="hidden" id="editIndex">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Nombre Completo</label>
+                                <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Documento</label>
+                                <input type="text" id="documento" class="form-control" placeholder="Identificación">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold">Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="correo@ejemplo.com">
+                            </div>
+                            <button type="button" id="btnGuardar" class="btn btn-primary w-100 shadow-sm" onclick="addData()">
+                                <i class="bi bi-save me-1"></i> Guardar Datos
+                            </button>
+                            <button type="button" id="btnActualizar" class="btn btn-warning w-100 d-none" onclick="updateData()">
+                                <i class="bi bi-pencil-square me-1"></i> Actualizar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <h5 class="mb-4 text-secondary"><i class="bi bi-table me-2"></i>Registros Almacenados</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="tablaDatos">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Nombre</th>
+                                        <th>Documento</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-callbacks" role="tabpanel">
+            <div class="card p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3 class="fw-bold text-primary">Callbacks</h3>
+                        <p class="text-muted fs-5">Funciones que se ejecutan como respuesta a otra acción.</p>
+                        <div class="input-group mb-4 shadow-sm">
+                            <input type="text" id="inputPais" class="form-control form-control-lg" placeholder="¿Qué país buscas?">
+                            <button class="btn btn-primary px-4" onclick="ejecutarBusqueda()">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                        <div id="resCallback" class="alert d-none rounded-4"></div>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <i class="bi bi-arrow-repeat text-primary" style="font-size: 8rem; opacity: 0.1;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-promises" role="tabpanel">
+            <div class="card p-5 text-center">
+                <h3 class="fw-bold">Validación con Promesas</h3>
+                <p class="text-muted">Simulación de una operación asíncrona de validación.</p>
+                <div class="d-flex justify-content-center">
+                    <div class="w-50">
+                        <input type="text" id="inputVocal" class="form-control text-center mb-3" placeholder="Escribe una palabra...">
+                        <button class="btn btn-success btn-lg w-100 mb-4" onclick="ejecutarPromesa()">
+                            Validar Vocal Final
+                        </button>
+                        <div id="resPromise" class="res-display"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-async" role="tabpanel">
+            <div class="card p-5 text-center bg-dark text-white">
+                <h3 class="fw-bold text-info">Async / Await</h3>
+                <p class="text-light-50">Cálculos pesados simulados en segundo plano.</p>
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <input type="number" id="inputDoble" class="form-control w-25 bg-secondary text-white border-0" placeholder="Número">
+                    <button class="btn btn-info px-5 text-white" onclick="ejecutarAsync()">
+                        Procesar (2 seg)
+                    </button>
+                </div>
+                <div id="resAsync" class="mt-5 display-4 fw-bold text-info"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-destruct" role="tabpanel">
+            <div class="card p-5">
+                <div class="row">
+                    <div class="col-md-7">
+                        <h3 class="fw-bold">Destructuring Objects</h3>
+                        <p class="text-muted">Extraer datos de un objeto de forma elegante.</p>
+                        <code id="codeObj" class="mb-4">
+
+                        </code>
+                        <button class="btn btn-dark btn-lg" onclick="ejecutarDestructuring()">
+                            <i class="bi bi-box-arrow-up-right me-2"></i>Extraer Variables
+                        </button>
+                    </div>
+                    <div class="col-md-5 d-flex align-items-center">
+                        <div id="resDestruct" class="w-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="src/feature/crud/main.js"></script>
+</body>
+</html>
